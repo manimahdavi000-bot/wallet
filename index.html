@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wallet</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f6;--card:#fff;--ink:#1b2033;--mut:#6b7190;--acc:#3a4bd1;--accs:#e3e6fb;--on:#fff;--ok:#1f9d6b;--warn:#d98a00;--bad:#d6334a;--line:#dde0ee;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141f;--card:#1c2030;--ink:#eceefb;--mut:#9aa0c3;--acc:#8c98ff;--accs:#2a3052;--on:#12141f;--ok:#4cd39b;--warn:#f0b43a;--bad:#ff6b80;--line:#2c3150}}
+:root[data-theme="dark"]{--bg:#12141f;--card:#1c2030;--ink:#eceefb;--mut:#9aa0c3;--acc:#8c98ff;--accs:#2a3052;--on:#12141f;--ok:#4cd39b;--warn:#f0b43a;--bad:#ff6b80;--line:#2c3150}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px;line-height:1.6}
+main{max-width:520px;margin:0 auto;padding:12px 12px 80px}
+.date{color:var(--mut);font-size:12px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin:6px 0;font-size:13px}
+.nav button{padding:5px 10px;font-size:12px}.nav button:disabled{opacity:.4}
+.big{background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 16px;margin:6px 0 10px}
+.big.over{background:var(--bad);color:#fff}
+.big small{opacity:.75;font-size:12px}
+.big b.n{display:block;font-size:28px;font-weight:800;line-height:1.3}
+.big .row{font-size:12px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+h2{font-size:13.5px;margin:0 0 8px;font-weight:600}
+input,select,button{font:inherit;font-size:13px;color:inherit}
+input,select{width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);margin-bottom:7px}
+button{border:0;border-radius:10px;padding:9px 14px;background:var(--acc);color:var(--on);font-weight:600;cursor:pointer}
+button.g{background:var(--accs);color:var(--acc)}
+button.x{background:none;color:var(--mut);padding:2px 7px;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}.hd h2{margin:0;flex:1;white-space:nowrap}
+select.mini{width:auto;max-width:34%;padding:3px 6px;margin:0;font-size:12px}
+.hint{font-size:12px;color:var(--mut);min-height:18px;margin-bottom:5px}
+.hint b{color:var(--acc)}
+.cat{margin-bottom:11px}
+.cat .t{display:flex;justify-content:space-between;font-size:13px}
+.bar{height:8px;background:var(--accs);border-radius:5px;overflow:hidden;margin:4px 0 2px}
+.bar i{display:block;height:100%;border-radius:5px}
+.cat .s{font-size:11.5px;color:var(--mut)}
+.ex{display:flex;align-items:center;gap:3px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.ex:first-of-type{border-top:0}
+.ex .n{flex:1}.ex .n small{display:block;color:var(--mut);font-size:11px}
+.ex .a{font-weight:600;white-space:nowrap;margin-inline-end:4px}
+.ex button.g{padding:3px 10px;font-size:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:8px}
+#toast{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:496px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 14px;justify-content:space-between;align-items:center;gap:10px;font-size:13px;z-index:5}
+#toast button{padding:3px 10px;background:var(--bg);color:var(--ink)}
+#sheet{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:flex-end;z-index:9}#pn{background:var(--card);width:100%;max-width:520px;margin:0 auto;border-radius:16px 16px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}#pn button{width:100%;margin-bottom:8px;padding:11px}#pn .two button{margin:0}
+.hd button{padding:3px 10px;font-size:12px}.bars{display:flex;align-items:flex-end;gap:5px;height:92px;margin-bottom:10px}.bars .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}.bars i{width:100%;background:var(--acc);border-radius:4px 4px 0 0}.bars small{font-size:10px;color:var(--mut);white-space:nowrap;line-height:1.4}
+.big.low{background:var(--warn);color:#1b2033}
+.cat .ch{cursor:pointer}.cl{margin:2px 0 4px;border-top:1px solid var(--line)}.mu .n,.mu .a{color:var(--mut)}
+button:disabled{opacity:.4}
+</style>
+</head>
+<body>
+<main>
+  <div class="date" id="today"></div>
+  <div class="nav"><button class="g" id="pm">ماه قبل</button><b id="mname"></b><button class="g" id="nm">ماه بعد</button></div>
+  <div class="big" id="big">
+    <small id="lbl">مانده از بودجه‌ی این ماه</small>
+    <b class="n" id="left">—</b>
+    <div class="row" id="srow"></div>
+  </div>
+
+  <div class="card" id="pcard" style="display:none;border-color:var(--warn)"><h2>منتظر توضیح</h2><div id="plist"></div></div>
+  <div class="card" id="icard"><h2>سوابق مهر تا آذر</h2><div class="hint">هزینه‌های ثبت‌شده‌ات از ۷ مهر آماده‌ی وارد شدن هست.</div><button id="imp" style="width:100%">وارد کردن سوابق</button></div>
+
+  <div class="card">
+    <div class="hd"><h2>هزینه‌ی جدید</h2>
+      <select id="daysel" class="mini" aria-label="روز"><option value="0">امروز</option><option value="1">دیروز</option><option value="2">پریروز</option></select>
+      <select id="catsel" class="mini" aria-label="دسته"></select></div>
+    <input id="amt" inputmode="decimal" placeholder="مبلغ" autocomplete="off">
+    <input id="note" placeholder="چی خریدی؟" autocomplete="off">
+    <div class="hd" style="margin-bottom:6px"><span style="flex:1;font-size:12px;color:var(--mut)">پرداخت از</span><select id="srcsel" class="mini" aria-label="پرداخت از"><option value="b">بودجه</option><option value="s">پس‌انداز</option><option value="f">خانواده</option></select></div>
+    <div class="hint" id="hint"></div>
+    <button id="add" style="width:100%">ثبت</button>
+  </div>
+
+  <div class="card"><h2>دسته‌ها</h2><div id="cats"></div></div>
+  <div class="card"><h2>پس‌انداز</h2><div id="svbody"></div></div>
+  <div class="card" id="rcard" style="display:none"><h2>طلب از دیگران</h2><div id="rcbody"></div></div>
+  <div class="card"><div class="hd"><h2>تحلیل</h2><button id="aw">هفتگی</button><button class="g" id="am">ماهانه</button></div><div id="an"></div></div>
+  <div class="card"><h2>پشتیبان</h2><div class="two"><button class="g" id="bk">کپی پشتیبان</button><button class="g" id="rs">بازیابی</button></div></div>
+  <div class="hint" id="ver" style="text-align:center;margin-top:6px"></div>
+</main>
+<div id="sheet"><div id="pn"></div></div>
+<div id="toast" role="status"></div>
+<script>
+var KEY='kharj-v6',$=function(i){return document.getElementById(i)};
+function fresh(){return{cfg:{income:12000,save:4500,auto:1000},cats:[
+{n:'خوراک و تنقلات',b:4000,k:'شیر,ماست,پنیر,دوغ,کره,تخم مرغ,مرغ,گوشت,برنج,کباب,همبرگر,چای,قهوه,نان,نون,میوه,سوپرمارکت,غذا,ناهار,شام,صبحانه,پیتزا,رستوران,ساندویچ,تنقلات,چیپس,پفک,شکلات,بستنی,آبمیوه,نوشابه,کیک,بیسکویت,آجیل,شیرینی'},
+{n:'رفت‌وآمد',b:1500,k:'تاکسی,اسنپ,تپسی,بنزین,مترو,اتوبوس,کرایه,پارکینگ'},
+{n:'تفریح',b:2000,k:'سینما,کافه,بازی,سفر,کتاب,فیلم,بیرون,کادو,لباس,کفش,خرید,دیجی‌کالا'},
+{n:'سایر',b:900,k:'اینترنت,کانفیگ,سیمکارت,سیم کارت,شامپو,خودکار,ظرف یک بار مصرف,ظرف یکبار مصرف,ظرف پلاستیکی,نت ایرانسل,همراه اول,ایرانسل,شارژر,کلید'}],ex:[],seen:[],since:Date.now()}}
+var S=null;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S){S=fresh();try{var o=JSON.parse(localStorage.getItem('kharj-v5'));if(o&&o.ex){var mp=[0,1,0,2];S.ex=o.ex.map(function(x){x.c=mp[x.c]===undefined?0:mp[x.c];return x})}}catch(e){}}
+function fix(){var f=fresh();if(!S.cfg)S.cfg=f.cfg;if(!S.cats||!S.cats.length)S.cats=f.cats;f.cats.forEach(function(d){if(!S.cats.some(function(c){return c.n===d.n}))S.cats.push({n:d.n,b:d.b,k:d.k})});if(!S.ex)S.ex=[];if(!S.seen)S.seen=[];if(!S.since)S.since=Date.now();S.ex.forEach(function(e){if(e.ts<S.since)S.since=e.ts});S.cats.forEach(function(c,i){if(!f.cats[i])return;var have=norm(c.k).split(/[,،]/).map(function(x){return x.trim()});f.cats[i].k.split(',').forEach(function(w){if(have.indexOf(norm(w))<0)c.k+=(c.k?',':'')+w})})}
+fix();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
+function money(n){return fa.format(n)}
+function norm(s){return String(s||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f]/g,'').replace(/[۰-۹]/g,function(d){return d.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(d){return d.charCodeAt(0)-1632}).toLowerCase().trim()}
+function num(s){return parseFloat(norm(s).replace(/٫/g,'.').replace(/[,،٬\s]/g,''))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var F=new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn',{year:'numeric',month:'numeric',day:'numeric'});
+function jp(ts){var p=F.formatToParts(new Date(ts)),g=function(t){var x=p.find(function(q){return q.type===t});return x?+x.value:0};return{y:g('year')||g('relatedYear'),m:g('month'),d:g('day')}}
+function mkey(ts){var j=jp(ts);return j.y+'-'+j.m}
+var OPEN={},vo=0,editId=null,tt,MN=['','فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+function ml(y,m){return m<=6?31:m<=11?30:([1,5,9,13,17,22,26,30].indexOf(y%33)>-1?30:29)}
+function vm(off){var j=jp(Date.now()),y=j.y,m=j.m-(off||0);while(m<1){m+=12;y--}return{y:y,m:m,key:y+'-'+m}}
+function detect(text){var t=norm(text);if(!t)return -1;for(var i=0;i<S.cats.length;i++){var ks=norm(S.cats[i].k).split(/[,،]/);for(var j=0;j<ks.length;j++){var k=ks[j].trim();if(k&&t.indexOf(k)>-1)return i}}return -1}
+function toast(m,undo){var el=$('toast');el.innerHTML='<span></span>'+(undo?'<button id="ub">بازگردانی</button>':'');el.firstChild.textContent=m;el.style.display='flex';if(undo)$('ub').onclick=function(){undo();el.style.display='none'};clearTimeout(tt);tt=setTimeout(function(){el.style.display='none'},5000)}
+function sumCat(key,i){var s=i===0?S.cfg.auto:0;S.ex.forEach(function(e){if(e.c===i&&mkey(e.ts)===key&&!e.s)s+=e.a});return s}
+function srcBlock(k,title,sc){
+  var list=S.ex.filter(function(e){return e.s===sc}).sort(function(x,y){return y.ts-x.ts}),sum=0;list.forEach(function(e){sum+=e.a});
+  if(!list.length)return'';
+  var rows=list.map(function(e){var c=S.cats[e.c];return'<div class="ex"><div class="n">'+esc(e.t||'بدون توضیح')+'<small>'+dstr(e.ts)+(c?' · '+esc(c.n):'')+'</small></div><div class="a">'+money(e.a)+'</div><button class="x" data-m="'+e.id+'" aria-label="گزینه‌ها">⋮</button></div>'}).join('');
+  return'<div class="cat"><div class="ch" data-t="'+k+'"><div class="t"><span>'+title+' <small>'+(OPEN[k]?'▴':'▾')+'</small></span><span>'+money(sum)+'</span></div></div>'+(OPEN[k]?'<div class="cl">'+rows+'</div>':'')+'</div>'}
+var NUMW={'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6,'هفت':7,'هشت':8,'نه':9,'ده':10};
+function splitInfo(t){var q=norm(t),m=/(?:^|[^\u0600-\u06FF])(\d+|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\s*نفر/.exec(q);if(!m)return null;var n=NUMW[m[1]]||+m[1];if(!(n>=2&&n<=30))return null;return{n:n,guest:/مهم[او]ن/.test(q)}}
+function sp2(e){return e.n?(e.g?' · مهمون من ('+fa.format(e.n)+' نفر)':' · سهم من از '+money(e.full)+' بین '+fa.format(e.n)+' نفر'):''}
+function hm(ts){return new Intl.DateTimeFormat('fa-IR',{hour:'2-digit',minute:'2-digit',hour12:false}).format(ts)}
+function dstr(ts){var j=jp(ts);return fa.format(j.d)+' '+MN[j.m]}
+function render(){
+  var now=Date.now(),V=vm(0),C=S.cfg,tj=jp(now);V=vm(vo);
+  $('today').textContent=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{weekday:'long',day:'numeric',month:'long'}).format(now);
+  var month=S.ex.filter(function(e){return mkey(e.ts)===V.key});
+  var per=S.cats.map(function(c,i){return sumCat(V.key,i)}),tot=0;per.forEach(function(p){tot+=p});
+  var avail=((S.inc&&S.inc[V.key])||C.income)-C.save,left=avail-tot;
+  $('big').className='big'+(left<avail*0.1?' over':left<avail*0.25?' low':'');
+  $('left').textContent=(left<0?'−':'')+money(Math.abs(left));
+  var sv=0,fm=0;month.forEach(function(e){if(e.s==='s')sv+=e.a;else if(e.s==='f')fm+=e.a});
+  $('srow').textContent=(sv||fm)?[sv?'از پس‌انداز: '+money(sv):'',fm?'خانواده: '+money(fm):''].filter(Boolean).join(' · '):'';
+  $('mname').textContent=MN[V.m]+' '+fa.format(V.y).replace(/\u066c/g,'');
+  var sj=jp(S.since);$('pm').disabled=(V.y*12+V.m)<=(sj.y*12+sj.m);$('nm').disabled=vo===0;
+    var sel=$('catsel'),cur=sel.value;
+  sel.innerHTML='<option value="auto">خودکار</option>'+S.cats.map(function(c,i){return'<option value="'+i+'">'+esc(c.n)+'</option>'}).join('');
+  sel.value=cur&&sel.querySelector('option[value="'+cur+'"]')?cur:'auto';
+  var P=vm(vo+1),hasPrev=(P.y*12+P.m)>=(sj.y*12+sj.m);
+  $('cats').innerHTML=S.cats.map(function(c,i){
+    var p=c.b>0?Math.min(100,per[i]/c.b*100):0,r=c.b-per[i];
+    var col=(c.b>0&&r<c.b*0.1)?'var(--bad)':(c.b>0&&r<c.b*0.25)?'var(--warn)':'var(--ok)';
+    var rows=month.filter(function(e){return e.c===i&&!e.p&&!e.s}).sort(function(x,y){return y.ts-x.ts}).map(function(e){
+      var o=e.s==='s'?' · از پس‌انداز':e.s==='f'?' · خانواده':'';
+      return'<div class="ex'+(e.s?' mu':'')+'"><div class="n">'+esc(e.t||'بدون توضیح')+'<small>'+dstr(e.ts)+o+sp2(e)+'</small></div><div class="a">'+money(e.a)+'</div><button class="x" data-m="'+e.id+'" aria-label="گزینه‌ها">⋮</button></div>'}).join('');
+    if(i===0)rows+='<div class="ex"><div class="n">اتوماسیون تغذیه<small>خودکار، اول ماه</small></div><div class="a">'+money(C.auto)+'</div></div>';
+    return'<div class="cat"><div class="ch" data-t="'+i+'"><div class="t"><span>'+esc(c.n)+' <small>'+(OPEN[i]?'▴':'▾')+'</small></span><span>'+money(per[i])+' از '+money(c.b)+'</span></div><div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div><div class="s">'+(r<0?'<span style="color:var(--bad)">'+money(-r)+' بیشتر از بودجه</span>':'مانده: '+money(r))+(hasPrev?' · ماه قبل: '+money(sumCat(P.key,i)):'')+'</div></div>'+(OPEN[i]?'<div class="cl">'+rows+'</div>':'')+'</div>'}).join('')+'<div style="border-top:1px solid var(--line);margin:4px 0 10px"></div>'+srcBlock('fm','خانواده داده','f');
+  $('icard').style.display=S.imp?'none':'block';
+  var pend=S.ex.filter(function(e){return e.p}).sort(function(x,y){return x.ts-y.ts});
+  $('pcard').style.display=pend.length?'block':'none';
+  $('plist').innerHTML=pend.map(function(e){return'<div class="ex"><div class="n">'+money(e.a)+'<small>'+dstr(e.ts)+' · '+hm(e.ts)+' · برای چی بود؟</small></div><button class="g" data-e="'+e.id+'">توضیح</button><button class="x" data-m="'+e.id+'" aria-label="گزینه‌ها">⋮</button></div>'}).join('');
+  renderSv();
+  renderRc();
+  renderAn(V);
+}
+function renderRc(){
+  var list=S.ex.filter(function(e){return e.o>0&&!e.op}).sort(function(x,y){return y.ts-x.ts}),sum=0;list.forEach(function(e){sum+=e.o});
+  $('rcard').style.display=list.length?'block':'none';
+  if(!list.length)return;
+  var rows=list.map(function(e){return'<div class="ex"><div class="n">'+esc(e.t||'بدون توضیح')+'<small>'+dstr(e.ts)+' · کل '+money(e.full)+' بین '+fa.format(e.n)+' نفر</small></div><div class="a">'+money(e.o)+'</div><button class="x" data-m="'+e.id+'" aria-label="گزینه‌ها">⋮</button></div>'}).join('');
+  $('rcbody').innerHTML='<div class="ch" data-t="rc"><div class="t"><span>باید بگیرم <small>'+(OPEN.rc?'▴':'▾')+'</small></span><span style="font-size:22px;font-weight:800">'+money(sum)+'</span></div></div>'+(OPEN.rc?'<div class="cl">'+rows+'</div>':'');
+}
+$('rcbody').onclick=function(e){var hh=e.target.closest?e.target.closest('[data-t]'):null;if(hh&&!e.target.getAttribute('data-m')){OPEN.rc=!OPEN.rc;render();return}clicks(e)};
+function renderSv(){
+  var sj=jp(S.since),cj=jp(Date.now()),n=Math.max(1,(cj.y*12+cj.m)-(sj.y*12+sj.m)+1),dep=S.cfg.save*n,wd=0,sv0=S.sv0||0;
+  var list=S.ex.filter(function(e){return e.s==='s'}).sort(function(x,y){return y.ts-x.ts});list.forEach(function(e){wd+=e.a});
+  var lo=0,yy=sj.y,mm=sj.m;while(yy*12+mm<cj.y*12+cj.m){var tl=0;S.cats.forEach(function(c,i){tl+=sumCat(yy+'-'+mm,i)});var l=((S.inc&&S.inc[yy+'-'+mm])||S.cfg.income)-S.cfg.save-tl;if(l>0)lo+=l;mm++;if(mm>12){mm=1;yy++}}
+  var cur=sv0+dep+lo-wd;
+  var rows=list.map(function(e){var c=S.cats[e.c];return'<div class="ex"><div class="n">'+esc(e.t||'بدون توضیح')+'<small>'+dstr(e.ts)+(c?' · '+esc(c.n):'')+'</small></div><div class="a">'+money(e.a)+'</div><button class="x" data-m="'+e.id+'" aria-label="گزینه‌ها">⋮</button></div>'}).join('');
+  $('svbody').innerHTML='<div class="ch" data-t="sv"><div class="t"><span>موجودی <small>'+(OPEN.sv?'▴':'▾')+'</small></span><span style="font-size:22px;font-weight:800">'+(cur<0?'−':'')+money(Math.abs(cur))+'</span></div><div class="s">برداشت از پس‌انداز: '+money(wd)+'</div></div>'+(OPEN.sv?'<div class="cl"><div class="hint" style="margin-top:6px">موجودی اولیه '+money(sv0)+' + واریز '+money(dep)+' ('+fa.format(n)+' ماه × '+money(S.cfg.save)+') + مانده‌ی ماه‌های گذشته '+money(lo)+' − برداشت '+money(wd)+'</div><button class="g" id="sv0b" style="padding:4px 10px;font-size:12px;margin-bottom:8px">ویرایش موجودی اولیه</button>'+rows+'</div>':'');
+}
+$('svbody').onclick=function(e){
+  var hh=e.target.closest?e.target.closest('[data-t]'):null;if(hh&&!e.target.getAttribute('data-m')&&e.target.id!=='sv0b'){OPEN.sv=!OPEN.sv;render();return}
+  if(e.target.id==='sv0b'){var v=prompt('موجودی پس‌انداز قبل از ۷ مهر (به هزار تومان):',S.sv0||0);if(v===null)return;var x=num(v);if(isFinite(x)&&x>=0){S.sv0=x;save();render()}return}
+  clicks(e);
+};
+var anMode='w',wo=0;
+function renderAn(V){
+  $('aw').className=anMode==='w'?'':'g';$('am').className=anMode==='m'?'':'g';
+  var d0=new Date();d0.setHours(0,0,0,0);var t0=d0.getTime(),D=864e5,vals=[],labs=[],inP,inQ=null,avgDen,cl,nav='';
+  if(anMode==='w'){
+    var off=wo*7*D,from=t0-off-6*D,to=t0-off+D,pf=from-7*D,wf=new Intl.DateTimeFormat('fa-IR',{weekday:'long'});
+    for(var i=6;i>=0;i--){var a=t0-off-i*D,sm=0;S.ex.forEach(function(e){if(!e.s&&e.ts>=a&&e.ts<a+D)sm+=e.a});vals.push(sm);labs.push(wf.format(new Date(a+12*36e5)))}
+    inP=function(e){return e.ts>=from&&e.ts<to};inQ=function(e){return e.ts>=pf&&e.ts<from};avgDen=7;var sd=new Date(S.since);sd.setHours(0,0,0,0);nav='<div class="two" style="margin-bottom:6px"><button class="g" id="wp"'+(from<=sd.getTime()?' disabled':'')+'>هفته قبل</button><button class="g" id="wn"'+(wo===0?' disabled':'')+'>هفته بعد</button></div><div class="hint" style="margin-bottom:2px">'+dstr(from)+' تا '+dstr(to-D)+'</div>';cl='هفته‌ی قبل';
+  }else{
+    var L=ml(V.y,V.m),bk=[0,0,0,0,0],P=vm(vo+1),sj=jp(S.since);
+    S.ex.forEach(function(e){var j=jp(e.ts);if(!e.s&&j.y+'-'+j.m===V.key)bk[Math.min(4,Math.floor((j.d-1)/7))]+=e.a});
+    vals=bk.slice(0,L>28?5:4);labs=vals.map(function(x,i){return'هفته '+fa.format(i+1)});
+    inP=function(e){return mkey(e.ts)===V.key};
+    if((P.y*12+P.m)>=(sj.y*12+sj.m))inQ=function(e){return mkey(e.ts)===P.key};
+    avgDen=vo===0?jp(Date.now()).d:L;cl='ماه قبل';
+  }
+  var tot=0,qt=0,cs=S.cats.map(function(){return 0});
+  S.ex.forEach(function(e){if(e.s)return;if(inP(e)){tot+=e.a;if(cs[e.c]!==undefined)cs[e.c]+=e.a}if(inQ&&inQ(e))qt+=e.a});
+  var cmp='';
+  if(inQ&&qt>0){var ch=Math.round((tot-qt)/qt*100);cmp=ch===0?' · مثل '+cl:' · نسبت به '+cl+': '+fa.format(Math.abs(ch))+'٪ '+(ch>0?'بیشتر':'کمتر')}
+  var mx=Math.max.apply(null,vals.concat([1]));
+  var bars='<div class="bars">'+vals.map(function(x,i){return'<div class="c"><small>'+(x?fa.format(Math.round(x)):'')+'</small><i style="height:'+Math.max(2,x/mx*52)+'px"></i><small>'+labs[i]+'</small></div>'}).join('')+'</div>';
+  var rows=S.cats.map(function(c,i){var p=tot>0?cs[i]/tot*100:0;return'<div class="cat" style="margin-bottom:8px"><div class="t"><span>'+esc(c.n)+'</span><span>'+money(Math.round(cs[i]))+' · '+fa.format(Math.round(p))+'٪</span></div><div class="bar"><i style="width:'+p+'%;background:var(--acc)"></i></div></div>'}).join('');
+  $('an').innerHTML=nav+'<div class="hint" style="margin-bottom:8px">جمع: <b>'+money(Math.round(tot))+'</b> · میانگین روزانه: <b>'+money(Math.round(tot/avgDen))+'</b>'+cmp+'</div>'+bars+rows;
+}
+$('plist').onclick=clicks;
+$('cats').onclick=function(e){var h=e.target.closest?e.target.closest('[data-t]'):null;if(h&&!e.target.getAttribute('data-m')){var k=h.getAttribute('data-t');OPEN[k]=!OPEN[k];render();return}clicks(e)};
+$('aw').onclick=function(){anMode='w';renderAn(vm(vo))};
+$('am').onclick=function(){anMode='m';renderAn(vm(vo))};
+$('an').onclick=function(e){if(e.target.id==='wp'){wo++;renderAn(vm(vo))}else if(e.target.id==='wn'&&wo>0){wo--;renderAn(vm(vo))}};
+function liveHint(){
+  var h=$('hint'),t=$('note').value;
+  if(!t.trim()){h.textContent='';return}
+  var i=detect(t);
+  h.innerHTML=i>-1?'می‌ره تو دسته‌ی <b>'+esc(S.cats[i].n)+'</b>':'دسته‌ی مشخصی پیدا نشد؛ می‌ره تو <b>'+esc(S.cats[0].n)+'</b>. دسته‌ی دیگه می‌خوای، از منوی بالا انتخاب کن.';
+  var sp=splitInfo(t),a0=num($('amt').value);if(sp){h.innerHTML+='<br>'+(sp.guest?'همه‌ی هزینه با توئه (مهمونی).':(a0>0?'سهم تو: <b>'+money(Math.round(a0/sp.n*10)/10)+'</b> از '+money(a0)+'؛ بقیه بدهکارن.':'تقسیم بین '+fa.format(sp.n)+' نفر.'))}
+}
+function add(){
+  var a=num($('amt').value);
+  if(!(a>0)){toast('مبلغ رو درست بنویس.');return}
+  var t=$('note').value.trim(),v=$('catsel').value,c,learned=0,old=editId?S.ex.filter(function(x){return x.id===editId})[0]:null;
+  if(old&&old.p&&old.a!==a)old=null;
+  if(v==='auto'){c=detect(t);if(c<0)c=0}
+  else{c=+v;if(t&&t.split(/\s+/).length<=2&&detect(t)<0){S.cats[c].k+=(S.cats[c].k?',':'')+t;learned=1}}
+  var ts=old?old.ts:Date.now()-(+$('daysel').value)*864e5;
+  if(old)S.ex=S.ex.filter(function(x){return x.id!==editId});
+  editId=null;
+  var sp=splitInfo(t),own=a;if(sp&&!sp.guest)own=Math.round(a/sp.n*10)/10;
+  var ne={id:Date.now()+''+Math.floor(Math.random()*999),a:own,t:t,c:c,ts:ts};if(sp){ne.full=a;ne.n=sp.n;if(sp.guest)ne.g=1;else ne.o=Math.round((a-own)*10)/10}if($('srcsel').value!=='b')ne.s=$('srcsel').value;S.ex.push(ne);
+  save();
+  var j=jp(ts),n=jp(Date.now());vo=Math.max(0,(n.y*12+n.m)-(j.y*12+j.m));
+  $('amt').value='';$('note').value='';$('hint').textContent='';$('daysel').value='0';$('catsel').value='auto';$('srcsel').value='b';
+  render();
+  var r=S.cats[c].b-sumCat(mkey(ts),c);
+  toast('ثبت شد · '+S.cats[c].n+(r<0?' · '+money(-r)+' بیشتر از بودجه':' · مانده: '+money(r))+(learned?' · «'+t+'» یاد گرفته شد':''));
+  $('amt').focus();
+  setTimeout(promptNext,1500);
+}
+$('add').onclick=add;
+['amt','note'].forEach(function(i){$(i).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}})});
+$('note').addEventListener('input',liveHint);
+$('amt').addEventListener('input',liveHint);
+var cur=null;
+function findEx(id){return S.ex.filter(function(q){return q.id===id})[0]}
+function sheet(h){$('pn').innerHTML=h;$('sheet').style.display='flex'}
+function closeSheet(){$('sheet').style.display='none'}
+function startEdit(x){editId=x.id;$('amt').value=x.full||x.a;$('note').value=x.t||x.sn||'';$('catsel').value=String(x.c);$('srcsel').value=x.s||'b';window.scrollTo(0,0);$('note').focus();toast(x.p?'توضیح بنویس و ثبت بزن.':'مبلغ یا توضیح رو عوض کن و ثبت بزن.')}
+function clicks(e){
+  var m=e.target.getAttribute('data-m'),ed=e.target.getAttribute('data-e'),x;
+  if(m){x=findEx(m);if(!x)return;cur=m;sheet('<div class="hint">'+esc(x.t||'بدون توضیح')+' · '+money(x.a)+'</div>'+(x.o>0&&!x.op?'<button class="g" data-act="paid">دریافت شد</button>':'')+'<button class="g" data-act="edit">ویرایش</button><button class="g" data-act="del" style="color:var(--bad)">حذف</button><button class="g" data-act="close">بستن</button>')}
+  else if(ed){x=findEx(ed);if(x)startEdit(x)}
+}
+$('pn').onclick=function(e){
+  var a=e.target.getAttribute('data-act');if(!a)return;
+  if(a==='close'){closeSheet();return}
+  if(a==='paid'){var xp=findEx(cur);closeSheet();if(xp){xp.op=1;save();render();toast('دریافت شد؛ از لیست طلب‌ها خارج شد.')}return}
+  if(a==='edit'){var x0=findEx(cur);closeSheet();if(x0)startEdit(x0);return}
+  if(a==='del'){sheet('<div class="hint" style="margin-bottom:10px">این هزینه حذف بشه؟</div><div class="two"><button data-act="yes-del">بله</button><button class="g" data-act="close">نه</button></div>');return}
+  var x=findEx(cur);closeSheet();if(!x)return;
+  if(a==='yes-del'){S.ex=S.ex.filter(function(q){return q.id!==cur});save();render();toast('هزینه حذف شد.')}
+};
+$('sheet').onclick=function(e){if(e.target===this)closeSheet()};
+$('pm').onclick=function(){vo++;render()};
+$('nm').onclick=function(){if(vo>0){vo--;render()}};
+$('bk').onclick=function(){
+  var t=JSON.stringify(S),b=this;if(window.Android&&Android.copy){Android.copy(t);b.textContent='کپی شد';setTimeout(function(){b.textContent='کپی پشتیبان'},1500);return}
+  function ok(){b.textContent='کپی شد';setTimeout(function(){b.textContent='کپی پشتیبان'},1500)}
+  try{navigator.clipboard.writeText(t).then(ok,function(){prompt('این متن رو کپی کن:',t)})}catch(e){prompt('این متن رو کپی کن:',t)}
+};
+$('rs').onclick=function(){
+  var t=prompt('متن پشتیبان رو اینجا بچسبون:');if(!t)return;
+  try{var d=JSON.parse(t);if(!d.cats||!d.ex)throw 0;S=d;fix();save();render()}catch(e){toast('متن پشتیبان درست نیست.')}
+};
+function clr(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){try{location.hash=''}catch(x){}}}
+function promptNext(){
+  if(editId)return;
+  var p=S.ex.filter(function(e){return e.p}).sort(function(x,y){return x.ts-y.ts})[0];
+  if(!p)return;
+  startEdit(p);
+  toast('کسر '+money(p.a)+' ('+dstr(p.ts)+' '+hm(p.ts)+') — برای چی بود؟');
+}
+function jts(mm,dd,hh,mi){var b=new Date();b.setHours(12,0,0,0);for(var i=0;i<400;i++){var d=new Date(b.getTime()-i*864e5),j=jp(d.getTime());if(j.m===mm&&j.d===dd){d.setHours(hh,mi,0,0);return d.getTime()}}return 0}
+function pushP(a,ts){S.ex.push({id:Date.now()+''+Math.floor(Math.random()*9999),a:a,t:'',c:0,ts:ts,p:1})}
+function rnd5(a){return Math.round(a/5)*5||Math.max(1,Math.round(a))}
+function addSms(rial,mmdd,hhmm){
+  var key=rial+'-'+mmdd+'-'+hhmm;
+  if(S.seen.indexOf(key)>-1)return 0;
+  var a=rnd5(+rial/10000);if(!(a>0))return 0;
+  var ts=jts(+mmdd.slice(0,2),+mmdd.slice(2),+hhmm.slice(0,2),+hhmm.slice(2))||Date.now();
+  pushP(a,ts);S.seen=S.seen.concat([key]).slice(-100);return 1;
+}
+function sms(){
+  var h=location.hash||'',n=0,m;
+  if(m=/^#q-([0-9x-]+)$/.exec(h)){
+    m[1].split('x').forEach(function(p){var q=/^(\d{3,12})-(\d{4})-(\d{4})$/.exec(p);if(q)n+=addSms(q[1],q[2],q[3])});
+  }else if(m=/^#([rt])-(\d{3,12})(?:-(\d{4})-(\d{4}))?$/.exec(h)){
+    if(m[3])n=addSms(m[1]==='r'?m[2]:String(+m[2]*10),m[3],m[4]);
+    else{
+      var fk='n'+m[2],lt=S.lastH;
+      if(!(lt&&lt.k===fk&&Date.now()-lt.t<600000)){S.lastH={k:fk,t:Date.now()};var a=rnd5(m[1]==='r'?+m[2]/10000:+m[2]/1000);if(a>0){pushP(a,Date.now());n=1}}
+    }
+  }else return;
+  if(n){save();vo=0;render();promptNext()}
+  clr();
+}
+window.addEventListener('hashchange',sms);
+var HIST=[[1790758800000,350,1,"ارومیه تبریز"],[1790758800000,80,1,"اسنپ ترمینال خوابگاه"],[1790845200000,50,2,"استخر"],[1790845200000,1900,2,"کفش","f"],[1790845200000,150,0,"شیر با کیک"],[1790931600000,165,0,"رب"],[1790931600000,35,1,"اسنپ به عینالی"],[1790931600000,45,1,"اسنپ عینالی به خوابگاه"],[1791018000000,45,1,"اسنپ خوابگاه به دانشگاه"],[1791104400000,300,0,"خوراکی"],[1791104400000,25,2,"استخر"],[1791104400000,80,1,"اسنپ با ساختمان پزشکان"],[1791190800000,110,0,"پفک سیب زمینی"],[1791190800000,20,1,"اسنپ به خوابگاه"],[1791277200000,40,0,"بیسکویت صبحگاهی"],[1791363600000,60,1,"اسنپ به دانشگاه"],[1791363600000,55,0,"نوشابه کوچیک"],[1791363600000,50,0,"دلستر"],[1791450000000,50,0,"بستنی"],[1791450000000,30,1,"اسنپ به بازار"],[1791450000000,350,2,"پاسور"],[1791450000000,60,1,"اسنپ به بیمارستان"],[1791536400000,95,0,"پاستا"],[1791622800000,60,0,"چای بیسکویت صبحگاهی"],[1791622800000,30,3,"ظرف پلاستیکی"],[1791622800000,2930,2,"ایرپاد","s"],[1791622800000,1000,2,"کت","f"],[1791622800000,120,0,"تیرامیسو"],[1791622800000,110,0,"پفک سیب زمینی"],[1791709200000,150,3,"کلید مهران که گم کردمش","s"],[1791709200000,60,0,"چای بیسکویت"],[1791709200000,35,0,"کوکا"],[1791709200000,25,2,"استخر"],[1791709200000,150,3,"کلید اتاق خودم","s"],[1791882000000,265,3,"خمیر دندون","f"],[1791968400000,40,1,"اسنپ خوابگاه دانشگاه"],[1791968400000,55,0,"نوشابه"],[1791968400000,55,1,"اسنپ به اطلس"],[1791968400000,900,2,"ادکلن"],[1791968400000,30,1,"اسنپ به خوابگاه"],[1792054800000,100,1,"اسنپ به استخر (خرج اضافه: می‌تونستم با اتوبوس برم)"],[1792054800000,75,0,"بیسکویت بعد استخر"],[1792054800000,130,2,"جوراب","f"],[1792141200000,50,0,"نون مهمون من"],[1792227600000,45,1,"اسنپ به دانشگاه"],[1792227600000,40,0,"بیسکویت صبحگاهی (خرج اضافه)"],[1792227600000,225,3,"کانفیگ"],[1792314000000,10,1,"اسنپ به دانشگاه"],[1792314000000,50,1,"اسنپ به استخر"],[1792314000000,25,2,"استخر"],[1792314000000,50,0,"بیسکویت بعد استخر"],[1792400400000,80,0,"کیک"],[1792486800000,40,0,"چای"],[1792486800000,150,0,"نوشابه و سس"],[1792573200000,130,0,"بیسکویت و ظرف پلاستیکی"],[1792573200000,50,0,"آب معدنی"],[1792659600000,450,3,"اینترنت"],[1792832400000,60,0,"چای بیسکویت"],[1792832400000,610,3,"سیمکارت ایرانسل","f"],[1792832400000,95,1,"brt"],[1792832400000,450,3,"شامپو","f"],[1792918800000,90,0,"چای بیسکویت"],[1792918800000,55,1,"اسنپ به استخر"],[1792918800000,150,0,"بیسکویت"],[1792918800000,50,0,"لیموترش"],[1792918800000,120,0,"نوشابه مهمون من"],[1793005200000,40,0,"بیسکویت صبحگاهی"],[1793005200000,165,0,"بستنی مهمون من"],[1793005200000,110,1,"اسنپ به مداین"],[1793005200000,350,2,"روپوش","s"],[1793005200000,180,2,"گلس","s"],[1793005200000,100,1,"اسنپ به خوابگاه از بازار"],[1793005200000,95,0,"خرمالو"],[1793005200000,400,2,"دوخت و دوز کت","s"],[1793091600000,80,0,"بیسکویت قبل استخر"],[1793091600000,95,1,"اسنپ به استخر"],[1793091600000,50,2,"استخر"],[1793091600000,75,1,"اسنپ استخر به خوابگاه"],[1793091600000,45,0,"هات چاکلت بعد استخر"],[1793178000000,170,0,"نوشابه و کیک"],[1793178000000,80,2,"برف دستی"],[1793264400000,50,0,"بیسکویت"],[1793264400000,75,1,"اسنپ"],[1793264400000,200,2,"کفی طبی"],[1793264400000,170,0,"هات چاکلت و بیسکویت مهمون من"],[1793264400000,80,0,"کیک"],[1793350800000,50,0,"کیک"],[1793437200000,140,0,"کیک"],[1793523600000,65,0,"چای و کیک صبحگاهی"],[1793523600000,95,1,"اسنپ به استخر"],[1793523600000,30,0,"نوشابه"],[1793610000000,25,1,"اسنپ به شاه گلی"],[1793610000000,25,1,"اسنپ شاه گلی به خوابگاه"],[1793610000000,50,0,"کیک"],[1793610000000,25,0,"نوشابه"],[1793696400000,75,1,"اسنپ به دانشگاه"],[1793696400000,320,2,"کتاب"],[1793696400000,65,0,"چای بیسکویت"],[1793696400000,50,3,"ظرف یک بار مصرف"],[1793696400000,780,2,"مایو","s"],[1793696400000,50,2,"استخر"],[1793696400000,180,0,"هات چاکلت"],[1793696400000,60,0,"بیسکویت"],[1793782800000,65,0,"چای بیسکویت"],[1793869200000,20,0,"سنگک"],[1793869200000,50,0,"تیرامیسو"],[1793869200000,270,3,"کانفیگ"],[1793869200000,35,3,"خودکار"],[1794042000000,90,0,"کیک"],[1794042000000,60,1,"اسنپ به خوابگاه مهمون من"],[1794128400000,50,0,"کیک شبانه"],[1794128400000,80,0,"سنگک مهمون من"],[1794128400000,55,0,"شیر نارگیل قبل استخر"],[1794214800000,115,3,"بدهی به همراه اول"],[1794214800000,55,1,"اسنپ دانشگاه به خوابگاه"],[1794301200000,75,1,"اسنپ به دانشگاه (دیر بیدار شدم)"],[1794387600000,130,0,"شیر کیک شبانه"],[1794387600000,35,3,"ظرف یکبار مصرف"],[1794474000000,630,3,"اینترنت"],[1794560400000,90,0,"کیک و بیسکویت شبانه"],[1794560400000,115,0,"کیک و بیسکویت شبانه"],[1794733200000,65,0,"چای بیسکویت صبحگاهی"],[1794733200000,40,0,"کیک قبل استخر"],[1794733200000,300,0,"رب و آب معدنی"],[1794819600000,75,0,"سنگک و کوکا"],[1794819600000,90,0,"کرم کارامل"],[1794819600000,220,0,"پنیر تخم مرغ"],[1794819600000,100,0,"شیر که گم کردم"],[1794819600000,100,0,"آبلیمو که گم کردم"],[1794819600000,130,0,"نوشابه مهمون من"],[1794906000000,270,3,"کانفیگ"],[1794906000000,80,3,"نت ایرانسل"],[1795251600000,550,1,"تکاب ارومیه"],[1795251600000,250,1,"ارومیه تبریز"],[1795251600000,110,0,"کیک و شیر بین راهی"],[1795251600000,95,1,"اسنپ ترمینال به خوابگاه"],[1795424400000,70,0,"آبلیمو هایی که گم کردم"],[1795510800000,50,0,"کلوچه"],[1795510800000,85,0,"روغن و سفره"],[1795510800000,80,0,"آبمیوه یهویی"],[1795597200000,715,3,"شارژر گوشی (خراب شد) و قاب ایرپاد","s"],[1791882000000,100,0,"شیرینی"]],HINC={"1405-7":12000,"1405-8":15000};
+$('imp').onclick=function(){
+  var have={};S.ex.forEach(function(e){have[e.id]=1});
+  HIST.forEach(function(h,i){var id='h'+i;if(!have[id]){var o={id:id,a:h[1],t:h[3],c:h[2],ts:h[0]};if(h[4])o.s=h[4];S.ex.push(o)}});
+  S.inc=S.inc||{};for(var k in HINC)S.inc[k]=HINC[k];
+  S.imp=1;fix();save();vo=0;render();toast('سوابق وارد شد.');
+};
+if(S.imp&&!S.m2){HIST.forEach(function(h,i){var e=findEx('h'+i);if(h[4]){if(e)e.s=h[4];else S.ex.push({id:'h'+i,a:h[1],t:h[3],c:h[2],ts:h[0],s:h[4]})}});S.m2=1;save()}
+if(S.imp&&!S.m3){[24, 29, 33, 46, 56, 58, 60, 98, 106, 107, 113, 117, 118, 127, 128, 130, 131, 136].forEach(function(i){var h=HIST[i],e=findEx('h'+i);if(e){e.c=h[2];if(h[4])e.s=h[4]}});S.m3=1;save()}
+if(S.imp&&!S.m4){[3, 26, 29, 33, 34, 42, 60, 70, 73, 99, 140].forEach(function(i){var h=HIST[i],e=findEx('h'+i);if(e){e.c=h[2];if(h[4])e.s=h[4]}});S.m4=1;save()}
+if(S.imp&&!S.m5){[[5, 166], [8, 43], [11, 78], [15, 61], [16, 56], [25, 2928], [34, 365], [44, 44], [46, 227], [62, 53], [64, 48], [72, 97], [77, 73], [80, 79], [89, 93], [95, 73], [113, 117], [114, 57], [115, 77], [120, 117]].forEach(function(p){var e=findEx('h'+p[0]);if(e&&e.a===p[1])e.a=HIST[p[0]][1]});
+[34, 127, 128, 136, 141].forEach(function(i){var h=HIST[i],e=findEx('h'+i);if(!e){if(i>140){var o={id:'h'+i,a:h[1],t:h[3],c:h[2],ts:h[0]};if(h[4])o.s=h[4];S.ex.push(o)}return}e.c=h[2];e.t=h[3];if(h[4])e.s=h[4];else delete e.s});S.m5=1;save()}
+if(S.imp&&!S.m6){var e6=findEx('h140');if(e6&&e6.t==='شارژر گوشی (خراب شد)')e6.t=HIST[140][3];S.m6=1;save()}
+if(!S.m7){S.cfg.save=4500;S.cats.forEach(function(c){if(c.n.indexOf('رفت')===0)c.b=1500});S.m7=1;save()}
+$('ver').textContent='نسخه 1126-0508';
+function nativeSync(){
+  if(!window.Android)return;
+  var q;try{q=JSON.parse(Android.takeQueue())}catch(e){return}
+  var keys=[];
+  (q.items||[]).forEach(function(it){
+    keys.push(it.k);
+    if(S.seen.indexOf(it.k)>-1)return;
+    var a=rnd5(+it.rial/10000);if(!(a>0))return;
+    var ts=jts(+it.mmdd.slice(0,2),+it.mmdd.slice(2),+it.hhmm.slice(0,2),+it.hhmm.slice(2))||Date.now();
+    S.ex.push({id:Date.now()+''+Math.floor(Math.random()*9999),a:a,t:'',c:0,ts:ts,p:1,k:it.k});
+    S.seen=S.seen.concat([it.k]).slice(-100);
+  });
+  (q.notes||[]).forEach(function(nt){
+    keys.push(nt.k+'#n');
+    var e=S.ex.filter(function(x){return x.p&&x.k===nt.k})[0];
+    if(!e)return;
+    if(editId){e.sn=nt.note;return}
+    startEdit(e);$('catsel').value='auto';$('note').value=nt.note;add();
+  });
+  save();render();
+  if(keys.length)Android.ack(keys.join(','));
+}
+save();render();sms();nativeSync();promptNext();
+</script>
+</body>
+</html>
