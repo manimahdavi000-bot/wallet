@@ -14,6 +14,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
+      - name: unzip update
+        run: unzip -o wallet_update.zip
       - name: layout
         run: |
           mkdir -p app/src/main/java/com/wallet/app app/src/main/assets
@@ -21,6 +23,7 @@ jobs:
           cp index.html app/src/main/assets/index.html
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
           cp app.build.gradle.kts app/build.gradle.kts
+          cp -r res app/src/main/res
       - name: build
         run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
