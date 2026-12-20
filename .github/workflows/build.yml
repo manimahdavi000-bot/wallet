@@ -14,8 +14,12 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.7
-      - name: unzip update
-        run: unzip -o wallet_update.zip
+      - name: fixed signing key
+        run: mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
+      - name: resources
+        run: |
+          unzip -o wallet_update.zip 'res/*' || true
+          unzip -o wallet-icon-res.zip
       - name: layout
         run: |
           mkdir -p app/src/main/java/com/wallet/app app/src/main/assets
