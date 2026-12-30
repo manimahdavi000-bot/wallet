@@ -49,31 +49,6 @@ jobs:
           cp app.build.gradle.kts app/build.gradle.kts
           cp -r res app/src/main/res
 
-      - name: app icon
-        run: |
-          python3 - <<'EOF'
-          import re,pathlib
-          m=pathlib.Path('app/src/main/AndroidManifest.xml')
-          t=re.sub(r'\s+android:(icon|roundIcon)="[^"]*"','',m.read_text(encoding='utf-8'))
-          t=t.replace('<application','<application android:icon="@mipmap/wl_icon" android:roundIcon="@mipmap/wl_icon"',1)
-          m.write_text(t,encoding='utf-8')
-          NS='xmlns:android="http://schemas.android.com/apk/res/android"'
-          def put(p,x):
-              f=pathlib.Path('app/src/main/res')/p
-              f.parent.mkdir(parents=True,exist_ok=True)
-              f.write_text(x,encoding='utf-8')
-          line='android:fillColor="#00000000" android:strokeColor="#9282FF" android:strokeLineCap="round" android:strokeLineJoin="round"'
-          glyph=('<group android:translateX="30" android:translateY="30" android:scaleX="2" android:scaleY="2">'
-            f'<path {line} android:strokeWidth="2" android:pathData="M3 7a2 2 0 0 1 2-2h13v4M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/>'
-            f'<path {line} android:strokeWidth="3" android:pathData="M16.5 14.5h.01"/></group>')
-          def vec(body):
-              return f'<vector {NS} android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">{body}</vector>'
-          put('drawable/wl_fg.xml',vec(glyph))
-          put('drawable/wl_bg.xml',vec('<path android:fillColor="#161824" android:pathData="M0 0h108v108H0z"/>'))
-          put('mipmap/wl_icon.xml',vec('<path android:fillColor="#161824" android:pathData="M0 0h108v108H0z"/>'+glyph))
-          put('mipmap-anydpi-v26/wl_icon.xml',f'<adaptive-icon {NS}><background android:drawable="@drawable/wl_bg"/><foreground android:drawable="@drawable/wl_fg"/></adaptive-icon>')
-          EOF
-
       - name: build
         run: gradle assembleDebug --no-daemon
 
